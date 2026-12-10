@@ -34,11 +34,13 @@ flowchart LR
 | Peer Kudos | `+10` | Max `3/day` per giver, `1/week` per pair, self blocked |
 | Welcome Newcomer | `+5` | Diminishes to `+2` after 5/day, capped at 10/day |
 
-## Repository Links
+## Repository Links & Tracking
 
 | Resource | Link |
 | --- | --- |
 | Live Community | [`https://community.coloradostartups.org`](https://community.coloradostartups.org) |
 | Remote MCP Endpoint | [`https://community.coloradostartups.org/mcp`](https://community.coloradostartups.org/mcp) |
 | Roadmap & Cards | [Project Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
+| Shipped PRs | [`PR #4`](https://github.com/Colorado-Startups/guildalf/pull/4) (`v0.2.0` Worker/D1/R2/MCP) · [`PR #6`](https://github.com/Colorado-Startups/guildalf/pull/6) (`HEAD` routes) |
+| Open Issues | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (OAuth & webhook secrets) · [`#7`](https://github.com/Colorado-Startups/guildalf/issues/7) (Cloudflare Web Analytics CSP) |
 | Colorado Startups Hub | [`https://coloradostartups.org/community/`](https://coloradostartups.org/community/) |
