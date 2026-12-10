@@ -41,6 +41,6 @@ flowchart LR
 | Live Community | [`https://community.coloradostartups.org`](https://community.coloradostartups.org) |
 | Remote MCP Endpoint | [`https://community.coloradostartups.org/mcp`](https://community.coloradostartups.org/mcp) |
 | Roadmap & Cards | [Project Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
-| Shipped PRs | [`PR #4`](https://github.com/Colorado-Startups/guildalf/pull/4) (`v0.2.0` Worker/D1/R2/MCP) · [`PR #6`](https://github.com/Colorado-Startups/guildalf/pull/6) (`HEAD` routes) |
-| Open Issues | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (OAuth & webhook secrets) · [`#7`](https://github.com/Colorado-Startups/guildalf/issues/7) (Cloudflare Web Analytics CSP) |
+| Shipped PRs | [`PR #4`](https://github.com/Colorado-Startups/guildalf/pull/4) (`v0.2.0` Worker/D1/R2/MCP) · [`PR #6`](https://github.com/Colorado-Startups/guildalf/pull/6) (`HEAD` routes) · [`PR #8`](https://github.com/Colorado-Startups/guildalf/pull/8) (Cloudflare Web Analytics CSP) |
+| Open Issues | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (OAuth & webhook secrets; `#7` closed in `PR #8`) |
 | Colorado Startups Hub | [`https://coloradostartups.org/community/`](https://coloradostartups.org/community/) |
