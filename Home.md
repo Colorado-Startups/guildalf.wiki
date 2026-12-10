@@ -42,5 +42,6 @@ flowchart LR
 | Remote MCP Endpoint | [`https://community.coloradostartups.org/mcp`](https://community.coloradostartups.org/mcp) |
 | Roadmap & Cards | [Project Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
 | Shipped PRs | [`PR #4`](https://github.com/Colorado-Startups/guildalf/pull/4) (`v0.2.0` Worker/D1/R2/MCP) · [`PR #6`](https://github.com/Colorado-Startups/guildalf/pull/6) (`HEAD` routes) · [`PR #8`](https://github.com/Colorado-Startups/guildalf/pull/8) (Cloudflare Web Analytics CSP) |
-| Open Issues | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (OAuth & webhook secrets; `#7` closed in `PR #8`) |
+| Open Issues | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (OAuth & webhook secrets) · [`#9`](https://github.com/Colorado-Startups/guildalf/issues/9) (`/cdn-cgi/rum` 404 on Worker) |
+| Closed Issues | `#1` (initial spec) · `#2` (VPS replaced by Cloudflare `#4`) · `#3` (`/mcp` + 30d Sparks) · [`#7`](https://github.com/Colorado-Startups/guildalf/issues/7) (CSP fixed in `PR #8`) · [`#10`](https://github.com/Colorado-Startups/guildalf/issues/10) (`HEAD` support fixed in `PR #6`) |
 | Colorado Startups Hub | [`https://coloradostartups.org/community/`](https://coloradostartups.org/community/) |
