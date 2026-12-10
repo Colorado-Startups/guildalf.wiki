@@ -1,1 +1,44 @@
-Welcome to the communitas wiki!
+# Guildalf (`Colorado-Startups/guildalf`)
+
+Open-source gamified founder community platform built inside three ecosystems (**GitHub + Cloudflare Edge + AI Desktop MCP**).
+
+**Live Forum:** [`https://community.coloradostartups.org`](https://community.coloradostartups.org) | **Project Board:** [Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  GH["GitHub Webhooks (+25 Sparks)"] --> W["Cloudflare Worker (SSR + API + /mcp)"]
+  W --> D1["Cloudflare D1 (Halls, Topics, Tiers, Sparks)"]
+  W --> R2["Cloudflare R2 (Media Storage)"]
+  EM["Cloudflare Email Routing"] --> W
+  W --> MCP["Streamable HTTP /mcp -> AI Desktop Apps"]
+```
+
+## Progression & Karma Model (Decision 131)
+
+| Tier | Name | Milestone Band | Peer Hall | Public Display |
+| --- | --- | --- | --- | --- |
+| `L0` | Trailhead | `$0 to $10K` | `l0-trailhead` | Tier crest only |
+| `L1` | Foothills | `$10K to $200K` | `l1-foothills` | Tier crest only |
+| `L2` | Basecamp | `$200K to $1M` | `l2-basecamp` | Tier crest only |
+| `L3` | Timberline | `$1M to $10M` | `l3-timberline` | Tier crest only |
+| `L4` | Alpine | `$10M to $100M` | `l4-alpine` | Tier crest only |
+| `L5` | 14er | `$100M+ / Exit` | `l5-14er` | Tier crest only |
+
+| Signal | Sparks (30d Rolling) | Protection |
+| --- | --- | --- |
+| Merged OSS PR | `+25` | HMAC-SHA256 verified GitHub webhook |
+| Colorado Region Check-In | `+20` | HMAC-SHA256 verified Events webhook |
+| Accepted Solution | `+15` | One award per topic |
+| Peer Kudos | `+10` | Max `3/day` per giver, `1/week` per pair, self blocked |
+| Welcome Newcomer | `+5` | Diminishes to `+2` after 5/day, capped at 10/day |
+
+## Repository Links
+
+| Resource | Link |
+| --- | --- |
+| Live Community | [`https://community.coloradostartups.org`](https://community.coloradostartups.org) |
+| Remote MCP Endpoint | [`https://community.coloradostartups.org/mcp`](https://community.coloradostartups.org/mcp) |
+| Roadmap & Cards | [Project Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
+| Colorado Startups Hub | [`https://coloradostartups.org/community/`](https://coloradostartups.org/community/) |
