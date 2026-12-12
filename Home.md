@@ -47,6 +47,6 @@ flowchart LR
 | **Public Demo Sandbox** | [`https://guildalf-demo.coloradostartups.workers.dev`](https://guildalf-demo.coloradostartups.workers.dev) (`DEMO_MODE="true"`, `100/100` Lighthouse) |
 | **Dogfood Guild Forum** | [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org) (`301` from `community.coloradostartups.org`) |
 | **Remote `/mcp` & RFC 9728** | `/mcp` (`7` annotated read-only tools) + `/.well-known/oauth-protected-resource` |
-| **Project Board `#30`** | [Colorado-Startups Project `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
-| **Open Issues** | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (`In Progress`: owner GitHub OAuth App secrets for App `4106977` / `Ov23liwr8otFAvx4qfax`) |
-| **Completed Milestones** | `#12` (`S1`-`S6` alignment), `#13`-`#16`, `#32`, `PR #23`-`#35` (`main @ 16f6e4a`) |
+| **Project Board `#30`** | [Colorado-Startups Project `#30`](https://github.com/orgs/Colorado-Startups/projects/30) (prioritized `P0` -> `P1` -> `Done`) · [Agent Handoff](Agent-Handoff) |
+| **Open Issues** | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (`P0`, GitHub OAuth secret `App 4106977`) · [`#37`](https://github.com/Colorado-Startups/guildalf/issues/37) (`P1`, OpenAI ZIP & Claude `CASE-CFDC29E1`) |
+| **Completed Milestones** | `#12`, `#13`-`#16`, `#32`, `#38` (`PR #23`-`#36`) |
