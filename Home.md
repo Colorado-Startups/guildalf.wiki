@@ -1,21 +1,23 @@
 # Guildalf (`Colorado-Startups/guildalf`)
 
-Open-source gamified founder community platform built inside three ecosystems (**GitHub + Cloudflare Edge + AI Desktop MCP**).
+Open-source (`Apache-2.0`) gamified founder community platform built inside three ecosystems (**GitHub + Cloudflare Edge + AI Desktop MCP**), with a free Linux desktop app and an isolated optional Discourse Adventure (`GPL-2.0` isolated inside `discourse/`).
 
-**Live Forum:** [`https://community.coloradostartups.org`](https://community.coloradostartups.org) | **Project Board:** [Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30)
+**Live Open Demo:** [`https://guildalf-demo.coloradostartups.workers.dev`](https://guildalf-demo.coloradostartups.workers.dev) | **Colorado Dogfood Guild:** [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org) | **Linux Releases:** [`linux-v0.1.0`](https://github.com/Colorado-Startups/guildalf/releases/tag/linux-v0.1.0) | **Board:** [Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  GH["GitHub Webhooks (+25 Sparks)"] --> W["Cloudflare Worker (SSR + API + /mcp)"]
-  W --> D1["Cloudflare D1 (Halls, Topics, Tiers, Sparks)"]
-  W --> R2["Cloudflare R2 (Media Storage)"]
-  EM["Cloudflare Email Routing"] --> W
-  W --> MCP["Streamable HTTP /mcp -> AI Desktop Apps"]
+  OSS["Linux Desktop OSS (.AppImage / .deb)"] --> MCP["13-Surface MCP Packager + server.json"]
+  GH["GitHub Webhooks (+25 Sparks)"] --> W["Cloudflare Worker (100% Node 24 TS)"]
+  W --> D1["Cloudflare D1 (0001 to 0003 + FTS5)"]
+  W --> R2["Optional R2 Media (PNG/JPEG/WebP)"]
+  EM["Subdomain Email Routing (postal-mime)"] --> W
+  DISC["Optional Discourse Bridge (GPL-2.0 Isolated)"] --> W
+  W --> AI["Streamable HTTP /mcp + RFC 9728 Metadata"]
 ```
 
-## Progression & Karma Model (Decision 131)
+## Progression, Sparks, Trophies & Shared Adventures
 
 | Tier | Name | Milestone Band | Peer Hall | Public Display |
 | --- | --- | --- | --- | --- |
@@ -26,23 +28,22 @@ flowchart LR
 | `L4` | Alpine | `$10M to $100M` | `l4-alpine` | Tier crest only |
 | `L5` | 14er | `$100M+ / Exit` | `l5-14er` | Tier crest only |
 
-| Signal | Sparks (30d Rolling) | Protection |
+| Mechanic | Specification | Guardrails |
 | --- | --- | --- |
-| Merged OSS PR | `+25` | HMAC-SHA256 verified GitHub webhook |
-| Colorado Region Check-In | `+20` | HMAC-SHA256 verified Events webhook |
-| Accepted Solution | `+15` | One award per topic |
-| Peer Kudos | `+10` | Max `3/day` per giver, `1/week` per pair, self blocked |
-| Welcome Newcomer | `+5` | Diminishes to `+2` after 5/day, capped at 10/day |
+| **30d / 90d Sparks** | `+25` Merged PR, `+20` Event, `+15` Solution, `+10` Kudos, `+5`/`+2` Welcome | HMAC-SHA256 webhooks, atomic D1 pair/daily/solution caps |
+| **Stage-Down Mentor** | `1.5x` Sparks boost helping earlier-stage halls | Atomic server-side stage check |
+| **Streak Forger & Renown** | Permanent lifetime `Renown` + `1 Grace Shield / 30d` | Prevents streak burn on busy launch weeks |
+| **8 Founder Trophies** | `First Spark`, `Trailhead Guide`, `Summit Scout`, `Raid Finisher`, `Bounty Hunter`, `Forged Streak`, `Demo Trailblazer`, `14er Steward` | Earned by real verified events |
+| **Summit Raids & Bounties** | Shared cohort goals + atomic single-winner bounties | Per-member raid cap `5`, `ends_at` expiry checks |
 
-## Repository Links & Tracking
+## Releases, Demo & Issue Tracking
 
-| Resource | Link |
+| Surface | Status / Link |
 | --- | --- |
-| Live Community | [`https://community.coloradostartups.org`](https://community.coloradostartups.org) |
-| Remote MCP Endpoint | [`https://community.coloradostartups.org/mcp`](https://community.coloradostartups.org/mcp) |
-| Roadmap & Cards | [Project Board `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
-| Shipped PRs | [`PR #4`](https://github.com/Colorado-Startups/guildalf/pull/4) (`v0.2.0` Worker/D1/R2/MCP) · [`PR #6`](https://github.com/Colorado-Startups/guildalf/pull/6) (`HEAD` routes) · [`PR #8`](https://github.com/Colorado-Startups/guildalf/pull/8) (Cloudflare Web Analytics CSP) · [`PR #11`](https://github.com/Colorado-Startups/guildalf/pull/11) (`61c760b`, Worker `/cdn-cgi/rum` handler & Decision 134 unification) |
-| Open Issues | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (OAuth & webhook secrets) · [`#12`](https://github.com/Colorado-Startups/guildalf/issues/12) ([Ecosystem Alignment](Ecosystem-Alignment)) |
-| Closed Issues | `#1` (initial spec) · `#2` (VPS replaced by Cloudflare `#4`) · `#3` (`/mcp` + 30d Sparks) · [`#7`](https://github.com/Colorado-Startups/guildalf/issues/7) (CSP fixed in `PR #8`) · [`#9`](https://github.com/Colorado-Startups/guildalf/issues/9) (`PR #11` Worker handler shipped; Cloudflare edge still intercepts `/cdn-cgi/rum` before Worker with `404`) · [`#10`](https://github.com/Colorado-Startups/guildalf/issues/10) (`HEAD` support fixed in `PR #6`) |
-| Keeper Identity | Unified under **Guildalf** across [`Colorado-Startups/brand@v5.3.2`](https://github.com/Colorado-Startups/brand/releases/tag/v5.3.2), [`Colorado-Startups/website#251`](https://github.com/Colorado-Startups/website/pull/251), and [`Colorado-Startups/website-private#896`](https://github.com/Colorado-Startups/website-private/pull/896) (`$0` spend) |
-| Colorado Startups Hub | [`https://coloradostartups.org/community/`](https://coloradostartups.org/community/) |
+| **Free Linux Desktop (`ubuntu-22.04`)** | [`linux-v0.1.0`](https://github.com/Colorado-Startups/guildalf/releases/tag/linux-v0.1.0) (`.AppImage`, `.deb`, `SHA256SUMS`) |
+| **Public Demo Sandbox** | [`https://guildalf-demo.coloradostartups.workers.dev`](https://guildalf-demo.coloradostartups.workers.dev) (`DEMO_MODE="true"`, `100/100` Lighthouse) |
+| **Dogfood Guild Forum** | [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org) (`301` from `community.coloradostartups.org`) |
+| **Remote `/mcp` & RFC 9728** | `/mcp` (7 read-only tools) + `/.well-known/oauth-protected-resource` |
+| **Project Board `#30`** | [Colorado-Startups Project `#30`](https://github.com/orgs/Colorado-Startups/projects/30) |
+| **Open Issues** | [`#5`](https://github.com/Colorado-Startups/guildalf/issues/5) (`In Progress`: owner GitHub OAuth App secrets for `guild.coloradostartups.org`) |
+| **Completed Milestones** | `#12` (`S1`-`S6` alignment) & bugs `#13`-`#16`, `#32` (`PR #23`-`#33` merged to `main`) |
