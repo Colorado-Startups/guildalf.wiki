@@ -51,13 +51,3 @@ flowchart LR
 | **OAuth activation** | Issue #5 is closed with deployment and OAuth-start evidence. Do not repeat completed owner secret generation or infer a complete founder session from the start redirect. |
 | **Implementation evidence** | #12, #13-#16, #32 and #38 link earlier milestones; PR #46 aligned kit-backed clients; PR #47 unified dual-spec 2026-07-28, supportedVersions and legacy /mcp negotiation while ignoring Tauri build output; PR #48 shared ZIP/URL primitives. Residual defects remain independently trackable. |
 | **Wiki source and publication** | docs/wiki is reviewed source; Issue #49 tracks stale-source and publication safety. A source PR is not proof the live wiki has changed. |
-
-## Canonical Character Art (Brand Decision 141)
-
-| Asset | Canonical Source |
-| --- | --- |
-| Portrait (`512x512` Web) | ![Guildalf](https://coloradostartups.org/art/avatars/guildalf.png) ([`coloradostartups.org/art/avatars/guildalf.png`](https://coloradostartups.org/art/avatars/guildalf.png)) |
-| Master (`1024x1024` PNG) | [`character-kit/avatars/guildalf-1024.png`](https://github.com/Colorado-Startups/character-kit/blob/main/avatars/guildalf-1024.png) |
-| Wide Brand Card (`1280x640`) | [`brand/dist/social/guildalf.jpg`](https://github.com/Colorado-Startups/brand/blob/main/dist/social/guildalf.jpg) |
-
-**Sync rule:** `Colorado-Startups/brand` owns wide cards, keeper stills, and Rive scenes; `Colorado-Startups/character-kit` owns `512`/`1024` gold-octagon avatars and SHA-256 `avatars/manifest.json`. Replaced stale Communitas Linux icons in `desktop-linux/src-tauri/icons/*` with the canonical Guildalf mountain wizard gold-octagon avatar (`guildalf#76`).
